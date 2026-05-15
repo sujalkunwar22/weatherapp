@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherApp+ - Premium Forecast</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+</head>
+<body class="font-body selection:bg-primary/30">
+    <header class="fixed top-0 left-0 w-full z-50 bg-surface/60 backdrop-blur-xl border-b border-primary/10 shadow-[0_0_30px_rgba(125,211,252,0.05)]">
+        <div class="flex justify-between items-center w-full px-8 py-4 max-w-7xl mx-auto">
+            <div class="text-2xl font-bold text-primary tracking-tighter cursor-pointer" id="logo">WeatherApp+</div>
+            <nav class="hidden md:flex items-center space-x-8" id="main-nav">
+                <a class="nav-link active text-primary border-b-2 border-primary pb-1 font-semibold tracking-tight cursor-pointer" data-section="dashboard">Dashboard</a>
+                <a class="nav-link text-on-surface-variant hover:text-on-surface transition-colors font-semibold tracking-tight cursor-pointer" data-section="forecast">Forecast</a>
+                <a class="nav-link text-on-surface-variant hover:text-on-surface transition-colors font-semibold tracking-tight cursor-pointer" data-section="radar">Radar</a>
+                <a class="nav-link text-on-surface-variant hover:text-on-surface transition-colors font-semibold tracking-tight cursor-pointer" data-section="history">History</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <button id="btn-location" class="p-2 hover:bg-primary/10 rounded-lg transition-all text-primary active:scale-95 duration-200">
+                    <span class="material-symbols-outlined">location_on</span>
+                </button>
+                <button class="p-2 hover:bg-primary/10 rounded-lg transition-all text-primary active:scale-95 duration-200">
+                    <span class="material-symbols-outlined">settings</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="min-h-screen hero-bg relative pt-24 pb-32 bg-gradient-mesh">
+        <div class="absolute inset-0 bg-gradient-to-b from-background/40 via-background/20 to-background/80 pointer-events-none"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-6">
+            <!-- Search Section (Shared) -->
+            <div id="search-container" class="w-full max-w-2xl mx-auto mb-12 animate-fade-in">
+                <div class="glass-panel rounded-full flex items-center px-6 py-3 shadow-lg focus-within:ring-2 focus-within:ring-primary/40 transition-all">
+                    <span class="material-symbols-outlined text-primary mr-3">search</span>
+                    <input id="city-input" class="bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-on-surface-variant w-full font-medium" placeholder="Enter City Name" type="text">
+                    <button id="search-btn" class="ml-2 bg-primary/20 hover:bg-primary/30 p-2 rounded-full text-primary transition-all active:scale-90">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">explore</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DASHBOARD SECTION -->
+            <section id="section-dashboard" class="content-section grid grid-cols-1 md:grid-cols-12 gap-6 w-full animate-fade-in">
+                <!-- Main Card -->
+                <div class="md:col-span-8 glass-panel-elevated rounded-xl p-10 flex flex-col items-center justify-center text-center shadow-2xl relative overflow-hidden group min-h-[400px]">
+                    <div class="absolute top-0 right-0 p-6">
+                        <span id="dash-date" class="text-on-surface-variant text-sm">--</span>
+                    </div>
+                    <div class="mb-6">
+                        <span id="dash-main-icon" class="material-symbols-outlined text-8xl text-primary" style="font-variation-settings: 'wght' 200;">cloudy_snowing</span>
+                    </div>
+                    <h2 id="dash-temp" class="text-7xl font-bold text-on-surface mb-2 tracking-tighter">--°c</h2>
+                    <h1 id="dash-city" class="text-4xl font-semibold text-primary">--</h1>
+                    <p id="dash-desc" class="text-lg text-on-surface-variant mt-2 capitalize">--</p>
+                    <div class="mt-8 px-6 py-2 rounded-full glass-panel border-primary/20 text-on-surface-variant text-sm">
+                        Sujal Kunwar, Uni Id: 2337702
+                    </div>
+                </div>
+
+                <!-- Metrics -->
+                <div class="md:col-span-4 flex flex-col gap-6">
+                    <div class="glass-panel rounded-xl p-6 flex items-center gap-6 hover:border-primary/40 transition-all group">
+                        <div class="bg-primary/10 p-4 rounded-xl text-primary group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-3xl">humidity_mid</span>
+                        </div>
+                        <div>
+                            <div id="dash-humidity" class="text-3xl font-bold text-on-surface">--%</div>
+                            <div class="text-on-surface-variant text-sm">Humidity</div>
+                        </div>
+                    </div>
+                    <div class="glass-panel rounded-xl p-6 flex items-center gap-6 hover:border-primary/40 transition-all group">
+                        <div class="bg-secondary/10 p-4 rounded-xl text-secondary group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-3xl">air</span>
+                        </div>
+                        <div>
+                            <div id="dash-wind" class="text-3xl font-bold text-on-surface">-- Km/h</div>
+                            <div class="text-on-surface-variant text-sm">Wind Speed</div>
+                        </div>
+                    </div>
+                    <div class="glass-panel rounded-xl p-6 flex items-center gap-6 hover:border-primary/40 transition-all group">
+                        <div class="bg-tertiary/10 p-4 rounded-xl text-tertiary group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-3xl">speed</span>
+                        </div>
+                        <div>
+                            <div id="dash-pressure" class="text-3xl font-bold text-on-surface">-- hPa</div>
+                            <div class="text-on-surface-variant text-sm">Air Pressure</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Short Forecast Row -->
+                <div class="md:col-span-12 glass-panel rounded-xl p-8 overflow-x-auto mt-6">
+                    <div id="dash-forecast-container" class="flex justify-between items-center min-w-[600px] px-4 gap-4">
+                        <!-- Items will be injected -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- FORECAST SECTION -->
+            <section id="section-forecast" class="content-section hidden space-y-8 animate-fade-in">
+                <!-- Hero Area -->
+                <div class="glass-panel-elevated rounded-2xl overflow-hidden flex flex-col md:flex-row min-h-[300px]">
+                    <div class="p-10 flex-1 space-y-4">
+                        <p class="text-on-surface-variant text-sm uppercase tracking-widest">Current Weather</p>
+                        <div class="flex items-center gap-4">
+                            <span class="material-symbols-outlined text-primary text-3xl">location_on</span>
+                            <h1 id="fore-city" class="text-5xl font-bold text-on-surface">Davao</h1>
+                        </div>
+                        <p id="fore-summary" class="text-on-surface-variant text-lg">Partly Cloudy • Humidity 62%</p>
+                    </div>
+                    <div class="flex-1 bg-primary/5 p-10 flex items-center justify-center gap-8 relative">
+                         <!-- Decorative Image background could go here -->
+                         <div class="relative z-10 flex items-center gap-8">
+                            <h2 id="fore-temp" class="text-8xl font-black text-on-surface tracking-tighter">28°</h2>
+                            <div class="flex flex-col items-center">
+                                <span id="fore-icon" class="material-symbols-outlined text-7xl text-primary">wb_twilight</span>
+                                <span id="fore-desc" class="bg-surface/60 px-4 py-1 rounded-full text-sm font-semibold mt-2">Partly Cloudy</span>
+                            </div>
+                         </div>
+                    </div>
+                </div>
+
+                <!-- 7-Day Grid -->
+                <div>
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold">7-Day Forecast</h3>
+                        <a href="#" class="text-primary text-sm flex items-center gap-1 hover:underline">View Details <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+                    </div>
+                    <div id="fore-7day-container" class="grid grid-cols-2 md:grid-cols-7 gap-4">
+                        <!-- Forecast cards injected here -->
+                    </div>
+                </div>
+
+                <!-- Detailed Outlook Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                    <h3 class="md:col-span-12 text-2xl font-bold mt-4">Detailed Outlook</h3>
+                    <!-- UV Index -->
+                    <div class="md:col-span-3 glass-panel p-6 rounded-2xl space-y-6">
+                        <span class="text-on-surface-variant text-xs font-bold uppercase tracking-widest flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary text-xl">wb_sunny</span> UV Index
+                        </span>
+                        <div>
+                            <p id="uv-val" class="text-4xl font-bold">8</p>
+                            <p id="uv-desc" class="text-primary font-bold text-lg">High</p>
+                        </div>
+                        <div class="w-full bg-surface-variant h-2 rounded-full overflow-hidden">
+                            <div id="uv-progress" class="bg-primary h-full rounded-full" style="width: 65%"></div>
+                        </div>
+                        <p class="text-on-surface-variant text-xs">Use sun protection until 16:00.</p>
+                    </div>
+
+                    <!-- Humidity Card -->
+                    <div class="md:col-span-3 glass-panel p-6 rounded-2xl space-y-6">
+                        <span class="text-on-surface-variant text-xs font-bold uppercase tracking-widest flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary text-xl">humidity_mid</span> Humidity
+                        </span>
+                        <div>
+                            <p id="hum-val" class="text-4xl font-bold">62%</p>
+                            <p class="text-on-surface-variant mt-2 text-sm">The dew point is 19° right now.</p>
+                        </div>
+                    </div>
+
+                    <!-- Solar Cycle -->
+                    <div class="md:col-span-6 glass-panel p-6 rounded-2xl flex flex-col justify-between">
+                        <span class="text-on-surface-variant text-xs font-bold uppercase tracking-widest flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary text-xl">wb_twilight</span> Solar Cycle
+                        </span>
+                        <div class="flex justify-around items-end py-6">
+                            <div class="text-center">
+                                <p class="text-on-surface-variant text-xs uppercase mb-1">Sunrise</p>
+                                <p id="sunrise-val" class="text-2xl font-bold">05:42</p>
+                            </div>
+                            <div class="relative w-1/2 h-24">
+                                <svg class="w-full h-full stroke-primary/30 fill-none" viewBox="0 0 100 50">
+                                    <path d="M 0 50 Q 50 0 100 50" stroke-width="2"></path>
+                                    <circle cx="75" cy="12" r="3" fill="var(--color-primary)"></circle>
+                                </svg>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-on-surface-variant text-xs uppercase mb-1">Sunset</p>
+                                <p id="sunset-val" class="text-2xl font-bold">18:04</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wind Card -->
+                    <div class="md:col-span-3 glass-panel p-6 rounded-2xl space-y-6">
+                        <span class="text-on-surface-variant text-xs font-bold uppercase tracking-widest flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary text-xl">air</span> Wind
+                        </span>
+                        <div class="flex items-center gap-4">
+                            <p id="wind-val" class="text-4xl font-bold">12</p>
+                            <span class="text-lg text-on-surface-variant">km/h</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-on-surface-variant">
+                            <span class="material-symbols-outlined text-primary rotate-45">navigation</span>
+                            <span>North-East</span>
+                        </div>
+                    </div>
+
+                    <!-- Air Quality -->
+                    <div class="md:col-span-6 glass-panel p-6 rounded-2xl space-y-6">
+                        <div class="flex justify-between items-start">
+                            <span class="text-on-surface-variant text-xs font-bold uppercase tracking-widest flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary text-xl">airwave</span> Air Quality
+                            </span>
+                            <span class="bg-primary/10 text-primary text-[10px] px-2 py-1 rounded-full uppercase font-bold">Measured nearby</span>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold">Good (24)</p>
+                            <div class="w-full bg-surface-variant h-2 rounded-full overflow-hidden mt-4">
+                                <div class="bg-primary h-full rounded-full" style="width: 24%"></div>
+                            </div>
+                            <p class="text-on-surface-variant text-xs mt-4">Air quality is ideal for outdoor activities.</p>
+                        </div>
+                    </div>
+
+                    <!-- Visibility -->
+                    <div class="md:col-span-3 glass-panel p-6 rounded-2xl space-y-6">
+                        <span class="text-on-surface-variant text-xs font-bold uppercase tracking-widest flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary text-xl">visibility</span> Visibility
+                        </span>
+                        <div>
+                            <p class="text-4xl font-bold">10 <span class="text-lg font-normal text-on-surface-variant">km</span></p>
+                            <p class="text-on-surface-variant mt-2 text-sm">It's a clear day.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RADAR SECTION -->
+            <section id="section-radar" class="content-section hidden grid grid-cols-1 md:grid-cols-12 gap-6 animate-fade-in">
+                <!-- Sidebar -->
+                <div class="md:col-span-3 glass-panel rounded-2xl p-6 flex flex-col h-[700px]">
+                    <h3 class="text-lg font-bold mb-6 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">bookmarks</span> Saved Locations
+                    </h3>
+                    <div id="saved-locations-container" class="space-y-4 flex-1 overflow-y-auto pr-2 custom-scrollbar">
+                        <!-- Locations injected via JS -->
+                    </div>
+                    <button id="add-location-btn" class="w-full mt-6 bg-primary text-background font-bold py-3 rounded-xl flex items-center justify-center gap-2 hover:bg-primary/90 transition-all active:scale-95">
+                        <span class="material-symbols-outlined">add</span> Add Location
+                    </button>
+                </div>
+
+                <!-- Radar Map View -->
+                <div class="md:col-span-9 glass-panel-elevated rounded-2xl relative overflow-hidden h-[700px]">
+                    <!-- Leaflet Map Container -->
+                    <div id="radar-map" class="absolute inset-0 bg-[#0a0e1a] z-0"></div>
+
+                    <!-- Overlay Controls -->
+                    <div class="absolute top-6 left-6 flex flex-col gap-3 z-[1000]">
+                        <button id="layer-rain" class="radar-layer-btn w-12 h-12 glass-panel rounded-xl flex items-center justify-center text-primary bg-primary/20 border-primary/40" data-layer="precipitation_new">
+                            <span class="material-symbols-outlined">rainy</span>
+                        </button>
+                        <button id="layer-wind" class="radar-layer-btn w-12 h-12 glass-panel rounded-xl flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" data-layer="wind_new">
+                            <span class="material-symbols-outlined">air</span>
+                        </button>
+                        <button id="layer-temp" class="radar-layer-btn w-12 h-12 glass-panel rounded-xl flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" data-layer="temp_new">
+                            <span class="material-symbols-outlined">thermostat</span>
+                        </button>
+                        <div class="h-px w-8 bg-primary/10 my-1 mx-auto"></div>
+                        <button id="layer-clouds" class="radar-layer-btn w-12 h-12 glass-panel rounded-xl flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" data-layer="clouds_new">
+                            <span class="material-symbols-outlined">layers</span>
+                        </button>
+                    </div>
+
+                    <!-- Map Info Cards -->
+                    <div class="absolute bottom-6 left-6 right-6 flex flex-col md:flex-row justify-between items-end gap-4 pointer-events-none">
+                        <div class="glass-panel p-4 rounded-xl pointer-events-auto min-w-[200px]">
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-3">Precipitation</p>
+                            <div class="flex justify-between items-center text-[8px] text-on-surface-variant uppercase mb-1 font-bold">
+                                <span>Light</span>
+                                <span>Moderate</span>
+                                <span>Heavy</span>
+                            </div>
+                            <div class="h-2 w-full bg-gradient-to-r from-primary/20 via-primary to-primary-container rounded-full"></div>
+                        </div>
+
+                        <div class="glass-panel-elevated p-6 rounded-2xl pointer-events-auto flex items-center gap-8 border-primary/30">
+                            <div class="border-r border-primary/10 pr-8">
+                                <p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mb-1">Scanning</p>
+                                <h4 id="radar-region-name" class="text-xl font-bold">Davao Region</h4>
+                            </div>
+                            <div class="flex gap-10">
+                                <div>
+                                    <p class="text-[10px] font-bold uppercase text-on-surface-variant">Temp</p>
+                                    <p id="radar-temp" class="text-lg font-bold">28°C</p>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] font-bold uppercase text-on-surface-variant">Pressure</p>
+                                    <p id="radar-pressure" class="text-lg font-bold">1008hPa</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Zoom Controls -->
+                    <div class="absolute bottom-6 right-6 flex flex-col gap-2 pointer-events-auto z-[1000]">
+                        <button id="radar-zoom-in" class="w-10 h-10 glass-panel rounded-lg flex items-center justify-center hover:bg-primary/10 transition-colors"><span class="material-symbols-outlined">add</span></button>
+                        <button id="radar-zoom-out" class="w-10 h-10 glass-panel rounded-lg flex items-center justify-center hover:bg-primary/10 transition-colors"><span class="material-symbols-outlined">remove</span></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- HISTORY SECTION -->
+            <section id="section-history" class="content-section hidden space-y-8 animate-fade-in">
+                <div class="flex flex-col space-y-2">
+                    <h1 class="text-5xl font-bold text-on-surface">Weather Archive</h1>
+                    <p id="history-header-desc" class="text-on-surface-variant max-w-2xl">Visualizing atmospheric shifts and precipitation density for Davao over the last 30 days. Real-time data synthesis from Ethereal Skies.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                    <!-- Temperature Variance -->
+                    <div class="md:col-span-8 glass-panel p-8 rounded-2xl space-y-8">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h3 class="text-xl font-bold">Temperature Variance</h3>
+                                <p class="text-xs text-on-surface-variant">Last 30 Days trend in °C</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <span class="bg-primary/20 text-primary px-3 py-1 rounded-full text-[10px] font-bold flex items-center gap-1">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-primary"></span> High
+                                </span>
+                                <span class="bg-tertiary/20 text-tertiary px-3 py-1 rounded-full text-[10px] font-bold flex items-center gap-1">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Low
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <!-- Mock Chart -->
+                        <div class="relative h-64 flex items-end justify-between px-4 pb-8 border-b border-primary/5">
+                             <svg id="history-temp-chart" class="absolute inset-0 w-full h-full" preserveAspectRatio="none">
+                                <path id="chart-path-high" d="M0 150 Q 150 100 300 130 T 600 160 T 900 120 T 1200 80" stroke="var(--color-primary)" stroke-width="3" fill="none"></path>
+                                <path id="chart-path-low" d="M0 200 Q 150 180 300 210 T 600 230 T 900 200 T 1200 180" stroke="var(--color-tertiary)" stroke-width="3" fill="none" opacity="0.6"></path>
+                             </svg>
+                             <div id="chart-labels-container" class="absolute bottom-0 left-0 right-0 flex justify-between px-4 pb-2">
+                                <!-- Labels injected via JS -->
+                             </div>
+                        </div>
+                    </div>
+
+                    <!-- Rainfall Density -->
+                    <div class="md:col-span-4 glass-panel p-8 rounded-2xl space-y-8">
+                         <span class="material-symbols-outlined text-primary text-3xl">water_drop</span>
+                         <div>
+                            <h3 class="text-xl font-bold">Rainfall Density</h3>
+                            <p class="text-xs text-on-surface-variant">Average monthly volume</p>
+                         </div>
+                         <div class="py-4">
+                            <p id="rainfall-val" class="text-6xl font-black text-on-surface mb-4">142 <span class="text-xl font-normal text-on-surface-variant">mm</span></p>
+                            <div class="w-full bg-surface-variant h-3 rounded-full overflow-hidden">
+                                <div id="rainfall-bar" class="bg-primary h-full rounded-full" style="width: 70%"></div>
+                            </div>
+                         </div>
+                         <p id="rainfall-desc" class="text-[10px] text-on-surface-variant leading-relaxed">Precipitation levels are <span class="text-primary font-bold">+12%</span> higher than the seasonal norm for Davao.</p>
+                    </div>
+
+                    <!-- Humidity Patterns -->
+                    <div class="md:col-span-4 glass-panel p-8 rounded-2xl space-y-6">
+                        <h3 class="text-lg font-bold">Humidity Patterns</h3>
+                        <div id="humidity-patterns-container" class="flex items-end justify-between h-40 pt-4 px-2">
+                             <!-- Bar items injected via JS -->
+                        </div>
+                        <div class="flex justify-between text-[8px] font-black text-on-surface-variant uppercase tracking-widest px-1">
+                            <span>Week 1</span>
+                            <span>Week 2</span>
+                            <span>Week 3</span>
+                            <span>Week 4</span>
+                        </div>
+                    </div>
+
+                    <!-- Daily Extremes -->
+                    <div class="md:col-span-8 glass-panel p-8 rounded-2xl space-y-6">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-lg font-bold">Daily Extremes</h3>
+                            <a href="#" class="text-primary text-[10px] font-bold uppercase hover:underline">View Full Log</a>
+                        </div>
+                        <p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest -mt-4">Peak heat records (UTC+8)</p>
+                        <div id="heatmap-container" class="grid grid-cols-7 gap-3 py-4">
+                             <!-- Heatmap boxes injected via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Significant Weather Events -->
+                    <div class="md:col-span-12 glass-panel rounded-2xl overflow-hidden">
+                        <div class="flex justify-between items-center p-6 border-b border-primary/5">
+                            <h3 class="text-lg font-bold">Significant Weather Events</h3>
+                            <span class="text-[10px] font-bold text-on-surface-variant bg-surface px-3 py-1 rounded-lg">Last 30 Days</span>
+                        </div>
+                        <div id="events-list-container" class="divide-y divide-primary/5">
+                             <!-- Event items injected via JS -->
+                             <div class="p-6 flex items-center justify-between hover:bg-primary/5 transition-colors">
+                                <div class="flex items-center gap-6">
+                                    <div class="w-12 h-12 glass-panel rounded-full flex items-center justify-center text-primary bg-primary/10">
+                                        <span class="material-symbols-outlined">thunderstorm</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold">Severe Thunderstorm</h4>
+                                        <p class="text-xs text-on-surface-variant">May 14, 2026 • 2:30 PM</p>
+                                    </div>
+                                </div>
+                                <span class="text-[10px] font-black text-primary uppercase tracking-widest bg-primary/10 px-3 py-1 rounded-full">Alert Active</span>
+                             </div>
+                             <div class="p-6 flex items-center justify-between hover:bg-primary/5 transition-colors opacity-70">
+                                <div class="flex items-center gap-6">
+                                    <div class="w-12 h-12 glass-panel rounded-full flex items-center justify-center text-tertiary bg-tertiary/10">
+                                        <span class="material-symbols-outlined">wb_sunny</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold">Heat Wave Advisory</h4>
+                                        <p class="text-xs text-on-surface-variant">May 08, 2026 • All Day</p>
+                                    </div>
+                                </div>
+                                <span class="text-[10px] font-black text-on-surface-variant uppercase tracking-widest px-3 py-1 rounded-full">Resolved</span>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="w-full py-10 px-8 flex flex-col md:flex-row justify-between items-center gap-6 border-t border-primary/5 bg-background/80 relative z-20">
+        <div class="flex items-center space-x-2">
+            <span class="text-on-surface font-semibold text-lg">WeatherApp+</span>
+            <span class="text-on-surface-variant text-sm">© 2024 WeatherApp+. Data provided by Ethereal Skies.</span>
+        </div>
+        <div class="flex flex-wrap justify-center gap-8">
+            <a class="text-on-surface-variant hover:text-primary transition-colors text-xs font-semibold uppercase tracking-widest" href="#">Privacy Policy</a>
+            <a class="text-on-surface-variant hover:text-primary transition-colors text-xs font-semibold uppercase tracking-widest" href="#">Terms of Service</a>
+            <a class="text-on-surface-variant hover:text-primary transition-colors text-xs font-semibold uppercase tracking-widest" href="#">API Status</a>
+            <a class="text-on-surface-variant hover:text-primary transition-colors text-xs font-semibold uppercase tracking-widest" href="#">Contact</a>
+        </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
